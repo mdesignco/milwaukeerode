@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>{% if page.meta-title %}{{page.meta-title}}{% elsif page.title %}{{page.title}}{% elsif site.title %}{{site.title}}{% endif %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% if page.description %}{{page.description}}{% else %}{{site.description}}{% endif %}">
+
+  <link rel="icon" type="image/png" href="{{site.url}}/{{site.logo.favicon}}" sizes="32x32">
+  <link rel="icon" type="image/jpg" href="{{site.url}}/{{site.logo.favicon}}" sizes="16x16">
+
+  <meta name="robots" content="index, follow">
+
+  <!-- Font and CSS -->
+  <link rel="preload" href="{{site.url}}/assets/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="{{ '/assets/css/style.css' | relative_url }}" rel="stylesheet">
+  <link href="{{ '/assets/css/tachyons.min.css' | relative_url }}" rel="stylesheet">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{site.url}}{{page.url}}">
+  <meta property="og:title" content="{% if page.meta-title %}{{page.meta-title}}{% elsif page.title %}{{page.title}}{% elsif site.title %}{{site.title}}{% endif %}">
+  <meta property="og:description" content="{% if page.meta-description %}{{page.meta-description}}{% elsif page.description %}{{page.description}}{% elsif site.description %}{{site.description}}{% endif %}">
+  <meta property="og:image" content="{% if page.image %}{{site.url}}/{{page.image}}{% elsif site.logo.desktop %}{{site.url}}/{{site.logo.desktop}}{% endif %}">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"{% if page.meta-title %}{{page.meta-title}}{% elsif page.title %}{{page.title}}{% elsif site.title %}{{site.title}}{% endif %}","description":"{% if page.meta-description %}{{page.meta-description}}{% elsif page.description %}{{page.description}}{% elsif site.description %}{{site.description}}{% endif %}","url":"{{site.url}}{{page.url}}","image":"{% if page.image %}{{site.url}}/{{page.image}}{% elsif site.logo.desktop %}{{site.url}}/{{site.logo.desktop}}{% endif %}","logo":{"@type":"ImageObject","url":"{{site.url}}/{{site.logo.desktop}}"}}}</script>
+
+  <link rel="canonical" href="{{site.url}}{{page.url}}">
+
+  <script type="text/javascript">
+    var host = "milwaukeerode.com";
+    if ((host == window.location.host) && (window.location.protocol != "https:"))
+      window.location.protocol = "https";
+  </script>
+</head>
+
+<body class='page {{layout.bodyClass}}'>
+  {% include main-menu-mobile.html %}
+  <div id="wrapper" class="wrapper">
+    {% include header.html headerClass='header-extra' %}
+    {{content}}
+  </div>
+  {% include footer.html %}
+</body>
+</html>

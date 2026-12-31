@@ -1,0 +1,21 @@
+baseurl: '/'
+url: 'https://milwaukeerode.com'
+permalink: pretty
+title: 'Milwaukee Rode'
+description: "Old songs for a new day. Music site for Scott Crichton, Kate Hansen, and Elizabeth Pauly from the 1980's and 1990's."
+
+sass:
+  style: compressed # possible values: nested expanded compact compressed
+
+plugins: ["jekyll-seo-tag","jekyll-feed","jekyll-paginate", "jekyll-redirect-from"]
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - LICENSE.md
+  - LICENSE
